@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel
 from openai import OpenAI
 from dotenv import load_dotenv
@@ -65,6 +66,10 @@ def build_system_prompt(mode: str) -> str:
 @app.get("/")
 def root():
     return {"message": "OpenAI API Running"}
+
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health():
+    return {"status": "ok"}
 
 @app.post("/ask")
 async def ask(req: AskRequest):
